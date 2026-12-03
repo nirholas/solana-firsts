@@ -10,3 +10,8 @@ updates:
         dependency-type: development
       production-dependencies:
         dependency-type: production
+    ignore:
+      # TypeScript 7 ships no stable compiler API, and typescript-eslint
+      # requires typescript <6.1.0. Remove once typescript-eslint supports 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
