@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "repository": "github:nirholas/solana-firsts",
   "engines": {
-    "node": ">=22"
+    "node": "^22.20.0 || >=24.5.0"
   },
   "scripts": {
     "dev": "vite",
