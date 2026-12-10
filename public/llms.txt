@@ -1,0 +1,20 @@
+# Firsts
+
+> Firsts is a non-custodial browser studio for Solana. It publishes files, images, agents and text as bytes inside Memo Program transactions, and launches Token-2022 coins that keep their name, artwork, story and links in the mint account. There is no Firsts server, IPFS or pinning service to read anything back.
+
+## Use it
+
+- [Studio](https://solana-firsts.pages.dev/): Inscribe, Verify, Launch and Vanity keys. Mainnet is the default and writes are real; use devnet to rehearse.
+- Token page: https://solana-firsts.pages.dev/t/<cluster>/<mint>, rebuilt from chain state with the artwork digest verified. `<cluster>` is `mainnet` or `devnet`.
+
+## Resolver API (read-only, stores nothing)
+
+- `GET /api/token/<cluster>/<mint>`: Metaplex-style JSON generated from the mint account.
+- `GET /api/token/<cluster>/<mint>/image`: the inscribed artwork, served only after its SHA-256 matches the digest in the mint.
+- `GET /api/artifact/<cluster>?tx=<sig>,<sig>`: any `firsts/1` artifact rebuilt from its transaction signatures (up to 100).
+
+## Specification and source
+
+- [Artifact and token protocol](https://github.com/nirholas/solana-firsts/blob/HEAD/PROTOCOL.md): the `firsts/1` envelope, recovery algorithm and `firsts/token/2` metadata.
+- [Resolver API reference](https://github.com/nirholas/solana-firsts/blob/HEAD/docs/resolver.md)
+- [Source code](https://github.com/nirholas/solana-firsts): Apache-2.0

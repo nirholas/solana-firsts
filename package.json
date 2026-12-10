@@ -1,6 +1,23 @@
 {
   "name": "solana-firsts",
   "version": "0.1.0",
+  "description": "Non-custodial browser studio that inscribes files and text into Solana Memo transactions and launches Token-2022 coins whose name, artwork and links live in the mint account.",
+  "keywords": [
+    "solana",
+    "token-2022",
+    "inscriptions",
+    "memo-program",
+    "wallet-standard",
+    "transaction-v1",
+    "onchain-metadata",
+    "vanity-address",
+    "cloudflare-pages",
+    "react"
+  ],
+  "homepage": "https://solana-firsts.pages.dev",
+  "bugs": {
+    "url": "https://github.com/nirholas/solana-firsts/issues"
+  },
   "private": true,
   "type": "module",
   "license": "Apache-2.0",

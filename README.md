@@ -4,7 +4,7 @@
 [![GitHub stars](https://img.shields.io/github/stars/nirholas/solana-firsts?style=flat&logo=github)](https://github.com/nirholas/solana-firsts/stargazers) [![License](https://img.shields.io/github/license/nirholas/solana-firsts?style=flat)](https://github.com/nirholas/solana-firsts/blob/HEAD/LICENSE) [![Last commit](https://img.shields.io/github/last-commit/nirholas/solana-firsts?style=flat)](https://github.com/nirholas/solana-firsts/commits) [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat)](https://github.com/nirholas/solana-firsts/pulls) [![AI agent friendly](https://img.shields.io/badge/AI%20agents-AGENTS.md%20%2B%20llms.txt-6d5dfc?style=flat)](https://github.com/nirholas/solana-firsts/blob/HEAD/AGENTS.md)
 <!-- /three.ws:badges -->
 
-Firsts is a non-custodial studio for putting things on Solana itself. Files, images, agents, and text are published as bytes inside transactions, and coins are launched as Token-2022 mints that carry their own name, artwork, story, and links in the mint account. Nothing is uploaded to a server, IPFS, or a pinning service, and there is no Firsts backend to read any of it back.
+Firsts is a non-custodial browser studio that publishes files, images, agents, and text as bytes inside Solana Memo transactions, and launches Token-2022 coins that carry their own name, artwork, story, and links in the mint account. Nothing is uploaded to a server, IPFS, or a pinning service, and there is no Firsts backend to read any of it back. Try it at [solana-firsts.pages.dev](https://solana-firsts.pages.dev).
 
 > **Status:** production release `0.2.0`. Mainnet is the default. Mainnet writes are real, public, and generally irreversible; use devnet for rehearsals.
 
@@ -80,6 +80,44 @@ Cloudflare Pages is the supported production target. The reference client uses P
 - A launched coin is a token with metadata, not liquidity, a market, or a promise of value.
 - Large artifacts require several transactions and are not atomic as a group.
 - Onchain content is untrusted. The resolver serves it sandboxed and never renders it inline as HTML.
+
+## FAQ
+
+### How do I store a file, image, or text permanently on Solana?
+
+Open **Inscribe**, pick text, JSON, an image, an agent manifest, HTML, or a file up to 256 KB, connect a Wallet Standard wallet, and approve each transaction. The bytes are split into `firsts/1` envelopes, one per Memo Program instruction, and the SHA-256 digest of the original bytes is the artifact ID. Keep the recovery manifest (the ordered transaction signatures) the studio shows you. See [PROTOCOL.md](./PROTOCOL.md) for the envelope format.
+
+### How do I get an inscribed artifact back out?
+
+Open **Verify**, choose the cluster, and paste one transaction signature per line. Firsts fetches the transactions over RPC, requires every chunk from `0` to `n - 1` exactly once, reassembles the bytes, and compares SHA-256 against the digest in chunk zero before it lets you download. Any client can do the same with the seven steps in [PROTOCOL.md](./PROTOCOL.md#recovery-algorithm); the reference reader is `src/lib/reader.ts`.
+
+### What is the difference between a v1 and a legacy transaction here?
+
+A v1 transaction can be up to 4,096 bytes and carries a memo of up to 3,890 bytes. A legacy transaction is capped at 1,232 bytes and carries a memo of up to 1,010 bytes. Firsts uses v1 only when the connected wallet advertises version `1` through Wallet Standard `supportedTransactionVersions`, and replans with legacy chunks otherwise. A multi-chunk publish is not atomic as a group in either format.
+
+### How do I launch a coin whose name and artwork live onchain?
+
+Open **Launch**, enter the name, ticker, and supply, and optionally a story, links, and artwork. The coin is a Token-2022 mint with the `MetadataPointer` and `TokenMetadata` extensions pointed at itself, so there is no Metaplex account, off-chain JSON of record, or pinning service. The artwork is inscribed first and linked to the mint by its SHA-256 digest and transaction signatures. On a v1 wallet the whole launch is one atomic transaction.
+
+### Can I lock the supply and the metadata?
+
+Yes, with two switches on the Launch screen. **Fixed supply** revokes the mint authority and **Frozen metadata** revokes the update authority. Both revocations are written last, in the same sequence that mints the supply and writes the fields. A reader shows `mintAuthority: null` as a fixed supply and `updateAuthority: null` as permanent metadata.
+
+### Does Firsts create liquidity, a bonding curve, or a market?
+
+No. A launched coin is a token with metadata. Firsts creates no pool, bonding curve, or market and makes no promise of value.
+
+### Why do wallets and explorers show my coin if there is no metadata server?
+
+`TokenMetadata.uri` points at the resolver in `functions/`, which reads the mint account on request and renders Metaplex-style JSON. It stores nothing. For example `curl https://solana-firsts.pages.dev/api/token/mainnet/<mint>` returns the JSON and `/api/token/mainnet/<mint>/image` returns the artwork only after its digest matches. A client that distrusts the resolver can rebuild every field from chain data. See [docs/resolver.md](./docs/resolver.md).
+
+### Does Firsts ever see my private key?
+
+No. Your Wallet Standard wallet signs every transaction and Firsts never asks for a seed phrase. The vanity address generator runs in your browser, offers the found key for one download, and cannot recover it later, so back it up before funding it.
+
+### How do I run it locally?
+
+Use Node.js 22 or newer: `npm ci`, then `npm run dev`, then open `http://localhost:4173`. No API keys are needed. `npm run check` runs lint, unit tests, TypeScript, and the production build. Use devnet for rehearsals, since mainnet writes are real and generally irreversible.
 
 ## License
 

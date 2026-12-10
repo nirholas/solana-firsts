@@ -40,6 +40,9 @@ export async function onRequestGet(context: Context): Promise<Response> {
     html = html
       .replace(/<meta (property="og:|name="twitter:)[^>]*>\s*/gu, '')
       .replace(/<title>[^<]*<\/title>/u, `<title>${escapeAttribute(title)}</title>`)
+      // The shell canonicalizes to the studio home and describes the studio in JSON-LD; a coin page is neither.
+      .replace(/<link rel="canonical"[^>]*>/u, `<link rel="canonical" href="${escapeAttribute(url.origin + url.pathname)}" />`)
+      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\s*/u, '')
       .replace('</head>', `    ${tags}\n  </head>`);
   } catch {
     // Unknown or malformed mints still get the studio shell, which explains the error in-page.
