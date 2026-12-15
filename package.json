@@ -37,7 +37,7 @@
     "smoke:simulate": "tsx scripts/devnet-simulate.ts"
   },
   "dependencies": {
-    "@noble/curves": "^2.4.0",
+    "@noble/curves": "^2.5.0",
     "@solana-program/compute-budget": "^0.20.0",
     "@solana-program/memo": "^0.16.0",
     "@solana-program/system": "^0.16.0",
@@ -47,7 +47,7 @@
     "@wallet-standard/app": "^1.1.0",
     "@wallet-standard/base": "^1.1.0",
     "bs58": "^6.0.0",
-    "lucide-react": "^1.88.0",
+    "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0",
